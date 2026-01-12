@@ -1,12 +1,28 @@
 {
   "name": "stlgenerator",
-  "module": "index.ts",
+  "version": "0.1.0",
+  "description": "AI-assisted 3D model generation CLI tool",
+  "module": "src/cli/index.ts",
   "type": "module",
   "private": true,
+  "bin": {
+    "stlgen": "./src/cli/index.ts"
+  },
+  "scripts": {
+    "stlgen": "bun run ./src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/three": "^0.182.0"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "manifold-3d": "^3.3.2",
+    "three": "^0.182.0",
+    "three-3mf-exporter": "^45.0.0"
   }
 }
