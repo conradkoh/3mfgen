@@ -25,7 +25,7 @@ export async function previewCommand(
   const glbFile = Bun.file(glbPath);
   if (!(await glbFile.exists())) {
     fmt.warning(`Model geometry not generated yet.`);
-    fmt.info(`Run: stlgen generate ${modelId}`);
+    fmt.info(`Run: 3mfgen generate ${modelId}`);
     process.exit(1);
   }
 

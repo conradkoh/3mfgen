@@ -74,11 +74,11 @@ export function table(
 }
 
 export function printUsage(): void {
-  heading('STL Generator - Model Studio');
+  heading('3MF Gen - Model Studio');
   console.log('A CLI tool for AI-assisted 3D model creation\n');
 
   console.log(`${COLORS.bright}Usage:${COLORS.reset}`);
-  console.log('  stlgen <command> [options]\n');
+  console.log('  3mfgen <command> [options]\n');
 
   console.log(`${COLORS.bright}Commands:${COLORS.reset}`);
   table(
@@ -99,9 +99,9 @@ export function printUsage(): void {
   dim('  --preview    Start preview server with live reload');
 
   console.log(`\n${COLORS.bright}Examples:${COLORS.reset}`);
-  dim('  stlgen init phone-stand');
-  dim('  stlgen generate phone-stand --preview    # Recommended workflow');
-  dim('  stlgen generate phone-stand --watch');
-  dim('  stlgen preview phone-stand');
-  dim('  stlgen export phone-stand --format 3mf');
+  dim('  3mfgen init phone-stand');
+  dim('  3mfgen generate phone-stand --preview    # Recommended workflow');
+  dim('  3mfgen generate phone-stand --watch');
+  dim('  3mfgen preview phone-stand');
+  dim('  3mfgen export phone-stand --format 3mf');
 }

@@ -21,7 +21,7 @@ export class BunPreviewService implements PreviewService {
   private bundledApp: string | null = null;
 
   constructor(workspacePath: string) {
-    this.modelsBasePath = join(workspacePath, '.stlgenerator', 'models');
+    this.modelsBasePath = join(workspacePath, '.3mfgen', 'models');
   }
 
   async start(port: number): Promise<void> {
@@ -175,7 +175,7 @@ export class BunPreviewService implements PreviewService {
     const file = Bun.file(glbPath);
     if (!(await file.exists())) {
       throw new Error(
-        `Model "${modelId}" not found or geometry not generated. Run 'stlgen generate ${modelId}' first.`
+        `Model "${modelId}" not found or geometry not generated. Run '3mfgen generate ${modelId}' first.`
       );
     }
 
@@ -219,7 +219,7 @@ export class BunPreviewService implements PreviewService {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STL Generator - Model Preview</title>
+  <title>3MF Gen - Model Preview</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="importmap">
   {

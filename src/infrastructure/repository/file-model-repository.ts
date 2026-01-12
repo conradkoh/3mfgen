@@ -5,13 +5,13 @@ import type { ModelRepository } from '../../domain/interfaces';
 
 /**
  * File system implementation of ModelRepository
- * Stores models in .stlgenerator/models/<model-id>/ directories
+ * Stores models in .3mfgen/models/<model-id>/ directories
  */
 export class FileModelRepository implements ModelRepository {
   private readonly basePath: string;
 
   constructor(workspacePath: string) {
-    this.basePath = join(workspacePath, '.stlgenerator', 'models');
+    this.basePath = join(workspacePath, '.3mfgen', 'models');
   }
 
   async create(model: Model): Promise<void> {

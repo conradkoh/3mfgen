@@ -2,7 +2,7 @@
 
 ## System Design
 
-STL Generator follows **Clean Architecture** principles with a clear separation between:
+3MF Gen follows **Clean Architecture** principles with a clear separation between:
 
 1. **CLI Layer** - Command parsing, user interaction, output formatting
 2. **Domain Layer** - Core entities (Model, Volume, Transform), use cases, repository interfaces
@@ -43,7 +43,7 @@ STL Generator follows **Clean Architecture** principles with a clear separation 
 ## Folder Structure
 
 ```
-stlgenerator/
+3mfgen/
 ├── src/
 │   ├── domain/
 │   │   ├── entities/
@@ -97,7 +97,7 @@ stlgenerator/
 │       │   └── export.ts          # Export to 3MF/STL
 │       └── output/
 │           └── formatter.ts       # Output formatting utilities
-├── .stlgenerator/                  # Project data directory
+├── .3mfgen/                       # Project data directory
 │   └── models/
 │       └── <model-id>/
 │           ├── spec.json          # Model specification

@@ -1,15 +1,15 @@
 {
-  "name": "stlgenerator",
+  "name": "3mfgen",
   "version": "0.1.0",
   "description": "AI-assisted 3D model generation CLI tool",
   "module": "src/cli/index.ts",
   "type": "module",
   "private": true,
   "bin": {
-    "stlgen": "./src/cli/index.ts"
+    "3mfgen": "./src/cli/index.ts"
   },
   "scripts": {
-    "stlgen": "bun run ./src/cli/index.ts",
+    "3mfgen": "bun run ./src/cli/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

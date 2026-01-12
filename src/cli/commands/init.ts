@@ -39,7 +39,7 @@ export async function initCommand(
 
     console.log('\nNext steps:');
     fmt.dim(`  1. Edit the spec.json file to define your model`);
-    fmt.dim(`  2. Run: stlgen generate ${modelId} --preview`);
+    fmt.dim(`  2. Run: 3mfgen generate ${modelId} --preview`);
   } catch (err) {
     fmt.error(`Failed to create model: ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);

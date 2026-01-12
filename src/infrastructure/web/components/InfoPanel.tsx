@@ -19,7 +19,7 @@ export function InfoPanel({ modelId, size, loading }: InfoPanelProps) {
   if (!modelId) {
     return (
       <div className="info-panel">
-        No model loaded. Run: <code>stlgen generate &lt;id&gt; --preview</code>
+        No model loaded. Run: <code>3mfgen generate &lt;id&gt; --preview</code>
       </div>
     );
   }
