@@ -199,8 +199,8 @@ export function useModelLoader(sceneRef: React.RefObject<SceneSetup | null>) {
     const axisSize = axis === 'x' ? size.x : axis === 'y' ? size.y : size.z;
     const axisMin = axis === 'x' ? min.x : axis === 'y' ? min.y : min.z;
     
-    // Map 0-100 to min-max of the axis
-    const t = position / 100;
+    // Map 0-100 to max-min of the axis (inverted so 100% shows full object)
+    const t = (100 - position) / 100;
     clipPlane.constant = -((axisMin ?? 0) + axisSize * t);
     
     // Update edge materials too
