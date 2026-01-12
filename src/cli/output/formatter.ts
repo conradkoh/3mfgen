@@ -87,16 +87,21 @@ export function printUsage(): void {
       ['init <name>', 'Create a new model project'],
       ['list', 'List all model projects'],
       ['generate <id>', 'Generate geometry from spec'],
-      ['preview <id>', 'Start browser preview'],
+      ['preview <id>', 'Start browser preview (standalone)'],
       ['export <id>', 'Export model to 3MF/STL'],
       ['help', 'Show this help message'],
     ],
     [20, 40]
   );
 
+  console.log(`\n${COLORS.bright}Generate Options:${COLORS.reset}`);
+  dim('  --watch      Watch for spec changes and regenerate');
+  dim('  --preview    Start preview server with live reload');
+
   console.log(`\n${COLORS.bright}Examples:${COLORS.reset}`);
   dim('  stlgen init phone-stand');
+  dim('  stlgen generate phone-stand --preview    # Recommended workflow');
   dim('  stlgen generate phone-stand --watch');
-  dim('  stlgen preview phone-stand --port 3000');
+  dim('  stlgen preview phone-stand');
   dim('  stlgen export phone-stand --format 3mf');
 }

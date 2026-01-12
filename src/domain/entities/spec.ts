@@ -33,25 +33,21 @@ export interface ModelSpec {
 }
 
 /**
- * Default spec for new models - a simple rounded box
+ * Default spec for new models - a simple box
+ * Using literal dimensions for clarity (no parameters)
  */
 export const DEFAULT_SPEC: ModelSpec = {
   version: '1.0',
   units: 'mm',
-  parameters: {
-    size: 20,
-    cornerRadius: 3,
-  },
   root: {
     id: 'main-body',
     name: 'Main Body',
     type: 'primitive',
-    shape: 'rounded-box',
+    shape: 'box',
     dimensions: {
-      width: { $expr: '$size' },
-      height: { $expr: '$size' },
-      depth: { $expr: '$size' },
-      radius: { $expr: '$cornerRadius' },
+      width: 20,
+      height: 20,
+      depth: 20,
     },
   },
 };

@@ -28,14 +28,25 @@ The tool leverages **Manifold 3D** for solid geometry operations and **Three.js*
 
 | Feature | Status | Description |
 |---------|--------|-------------|
-| Model Definition Schema | 🔄 Planned | JSON schema for defining 3D models with named volumes |
-| Parametric Variables | 🔄 Planned | Variables and expressions for flexible designs |
-| Scaling Strategies | 🔄 Planned | Strategy pattern for different scaling behaviors |
-| Design Primitives | 🔄 Planned | Chamfers, fillets, rounded boxes, and patterns |
-| Model Generation | 🔄 Planned | Generate geometry from JSON specs using Manifold 3D |
-| Browser Preview | 🔄 Planned | Three.js-based 3D preview with orbit controls |
-| Measurement Tools | 🔄 Planned | Distance, angle, and dimension measurements |
-| Cross-Section View | 🔄 Planned | MRI-like axis slicing for internal inspection |
-| 3MF Export | 🔄 Planned | Primary export format for modern 3D printing |
-| STL Export | 🔄 Planned | Legacy export format for compatibility |
-| Project Management | 🔄 Planned | Create, list, and manage model projects |
+| Model Definition Schema | ✅ Done | JSON schema for defining 3D models with named volumes |
+| Parametric Variables | ✅ Done | Variables and expressions for flexible designs |
+| Scaling Strategies | ✅ Done | Strategy pattern for different scaling behaviors |
+| Design Primitives | ✅ Done | 14 primitives (5 basic + 9 design shapes) |
+| Model Generation | ✅ Done | Generate geometry from JSON specs using Manifold 3D |
+| Browser Preview | ✅ Done | Three.js-based 3D preview with orbit controls |
+| Cross-Section View | ✅ Done | MRI-like axis slicing for internal inspection |
+| 3MF Export | ✅ Done | Primary export format for modern 3D printing |
+| STL Export | ✅ Done | Legacy export format for compatibility |
+| Project Management | ✅ Done | Create, list, and manage model projects |
+| Live Reload | ✅ Done | `--preview` flag for integrated watch + preview workflow |
+
+## CLI Commands
+
+| Command | Description |
+|---------|-------------|
+| `stlgen init <name>` | Create a new model project (starts with simple 20mm box) |
+| `stlgen list` | List all model projects |
+| `stlgen generate <id> --preview` | Generate, preview, and watch for changes (recommended) |
+| `stlgen generate <id> --watch` | Generate and watch for changes (no preview) |
+| `stlgen preview <id>` | Start standalone preview server |
+| `stlgen export <id> --format 3mf\|stl\|glb` | Export model |

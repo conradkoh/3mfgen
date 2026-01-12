@@ -1,19 +1,21 @@
 import { watch } from 'fs';
-import type { ModelRepository, GeometryService } from '../../domain/interfaces';
+import type { ModelRepository, GeometryService, PreviewService } from '../../domain/interfaces';
 import { validateSpec } from '../../domain/entities';
 import * as fmt from '../output/formatter';
 
 export interface GenerateOptions {
   modelId: string;
   watch?: boolean;
+  preview?: boolean;
 }
 
 export async function generateCommand(
   repository: ModelRepository,
   geometryService: GeometryService,
-  options: GenerateOptions
+  options: GenerateOptions,
+  previewService?: PreviewService
 ): Promise<void> {
-  const { modelId, watch: watchMode } = options;
+  const { modelId, watch: watchMode, preview: previewMode } = options;
 
   // Check if model exists
   const model = await repository.findById(modelId);
@@ -23,10 +25,36 @@ export async function generateCommand(
   }
 
   // Generate once
-  await generateModel(repository, geometryService, modelId);
+  await generateModel(repository, geometryService, modelId, previewService);
+
+  // Preview mode implies watch mode
+  const shouldWatch = watchMode || previewMode;
+
+  // Start preview server if requested
+  if (previewMode && previewService) {
+    try {
+      await previewService.start(0); // Random available port
+      await previewService.loadModel(modelId);
+
+      const url = previewService.getUrl();
+      fmt.success(`Preview server started`);
+      fmt.info(`URL: ${fmt.highlight(url)}`);
+
+      // Open browser
+      const open = await import('child_process');
+      const platform = process.platform;
+      const command =
+        platform === 'darwin' ? 'open' : platform === 'win32' ? 'start' : 'xdg-open';
+
+      open.exec(`${command} ${url}`);
+    } catch (err) {
+      fmt.error(`Failed to start preview: ${err instanceof Error ? err.message : String(err)}`);
+      process.exit(1);
+    }
+  }
 
   // Watch mode
-  if (watchMode) {
+  if (shouldWatch) {
     const specPath = repository.getSpecPath(modelId);
     fmt.info(`Watching for changes: ${specPath}`);
     fmt.dim('Press Ctrl+C to stop');
@@ -35,7 +63,7 @@ export async function generateCommand(
       if (eventType === 'change') {
         console.log('');
         fmt.info('Spec changed, regenerating...');
-        await generateModel(repository, geometryService, modelId);
+        await generateModel(repository, geometryService, modelId, previewService);
       }
     });
 
@@ -47,7 +75,8 @@ export async function generateCommand(
 async function generateModel(
   repository: ModelRepository,
   geometryService: GeometryService,
-  modelId: string
+  modelId: string,
+  previewService?: PreviewService
 ): Promise<void> {
   const startTime = Date.now();
 
@@ -85,6 +114,11 @@ async function generateModel(
     fmt.dim(`  Vertices: ${vertices.toLocaleString()}`);
     fmt.dim(`  Time: ${duration}ms`);
     fmt.dim(`  Output: ${glbPath}`);
+
+    // Notify preview clients if preview service is running
+    if (previewService) {
+      previewService.notifyModelUpdated(modelId);
+    }
   } catch (err) {
     fmt.error(`Generation failed: ${err instanceof Error ? err.message : String(err)}`);
   }

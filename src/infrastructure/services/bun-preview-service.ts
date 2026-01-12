@@ -108,7 +108,9 @@ export class BunPreviewService implements PreviewService {
       },
     });
 
-    console.log(`Preview server started at http://localhost:${port}`);
+    // Port 0 means OS assigned a random port - get actual port from server
+    const actualPort = this.server.port;
+    console.log(`Preview server started at http://localhost:${actualPort}`);
   }
 
   async stop(): Promise<void> {

@@ -72,10 +72,16 @@ async function main() {
         error('Missing model ID. Usage: stlgen generate <model-id>');
         process.exit(1);
       }
-      await generateCommand(repository, geometryService, {
-        modelId,
-        watch: flags.watch === true,
-      });
+      await generateCommand(
+        repository,
+        geometryService,
+        {
+          modelId,
+          watch: flags.watch === true,
+          preview: flags.preview === true,
+        },
+        previewService
+      );
       break;
     }
 

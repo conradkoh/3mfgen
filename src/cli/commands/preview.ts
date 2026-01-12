@@ -11,7 +11,7 @@ export async function previewCommand(
   previewService: PreviewService,
   options: PreviewOptions
 ): Promise<void> {
-  const { modelId, port = 3000 } = options;
+  const { modelId, port = 0 } = options; // port 0 = random available port
 
   // Check if model exists
   const model = await repository.findById(modelId);
