@@ -127,35 +127,39 @@ export function useThreeScene(containerRef: React.RefObject<HTMLDivElement | nul
 }
 
 function setupLighting(scene: THREE.Scene) {
-  // Ambient light - soft overall illumination
-  const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+  // Strong ambient light for even base illumination
+  // This ensures all faces have a reasonable minimum brightness
+  const ambient = new THREE.AmbientLight(0xffffff, 0.7);
   scene.add(ambient);
 
-  // Hemisphere light - sky/ground gradient
-  const hemisphere = new THREE.HemisphereLight(0xffffff, 0x444444, 0.4);
+  // Hemisphere light - subtle sky/ground gradient for depth cue
+  const hemisphere = new THREE.HemisphereLight(0xffffff, 0xcccccc, 0.3);
   hemisphere.position.set(0, 100, 0);
   scene.add(hemisphere);
 
-  // Key light - main directional light
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
-  keyLight.position.set(100, 150, 100);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 2048;
-  keyLight.shadow.mapSize.height = 2048;
+  // Softer directional lights from multiple angles for even coverage
+  // Key light - main light, reduced intensity since ambient is stronger
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.4);
+  keyLight.position.set(100, 100, 100);
   scene.add(keyLight);
 
-  // Fill light - soften shadows on opposite side
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
-  fillLight.position.set(-100, 50, -100);
+  // Fill light - opposite side
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+  fillLight.position.set(-100, 100, -100);
   scene.add(fillLight);
 
-  // Back/rim light - edge definition
-  const backLight = new THREE.DirectionalLight(0xffffff, 0.3);
+  // Front light - illuminates faces toward camera
+  const frontLight = new THREE.DirectionalLight(0xffffff, 0.3);
+  frontLight.position.set(0, 50, 150);
+  scene.add(frontLight);
+
+  // Back light - illuminates back faces
+  const backLight = new THREE.DirectionalLight(0xffffff, 0.2);
   backLight.position.set(0, 50, -150);
   scene.add(backLight);
 
-  // Top light - additional coverage
-  const topLight = new THREE.DirectionalLight(0xffffff, 0.2);
-  topLight.position.set(0, 200, 0);
-  scene.add(topLight);
+  // Bottom light - reduces dark undersides
+  const bottomLight = new THREE.DirectionalLight(0xffffff, 0.15);
+  bottomLight.position.set(0, -100, 0);
+  scene.add(bottomLight);
 }

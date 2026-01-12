@@ -70,12 +70,13 @@ export function useModelLoader(sceneRef: React.RefObject<SceneSetup | null>) {
           model.traverse((child) => {
             if (child instanceof THREE.Mesh) {
               child.material = new THREE.MeshStandardMaterial({
-                color: 0xe94560,
-                metalness: 0.1,
-                roughness: 0.6,
+                color: 0x888888, // Neutral grey
+                metalness: 0.0,
+                roughness: 0.8,
                 side: THREE.DoubleSide,
                 clippingPlanes: [],
                 clipShadows: true,
+                flatShading: true, // Preserve flat faces for CAD models
               });
               child.castShadow = true;
               child.receiveShadow = true;
