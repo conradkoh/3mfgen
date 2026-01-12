@@ -21,7 +21,7 @@ export function useThreeScene(containerRef: React.RefObject<HTMLDivElement | nul
 
     // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1a1a2e);
+    scene.background = new THREE.Color(0x1a1a1a);
 
     // Camera
     const camera = new THREE.PerspectiveCamera(
@@ -47,19 +47,18 @@ export function useThreeScene(containerRef: React.RefObject<HTMLDivElement | nul
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
 
-    // Controls
+    // Controls - no damping for instant response
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.rotateSpeed = 0.8;
-    controls.zoomSpeed = 1.2;
-    controls.panSpeed = 0.8;
+    controls.enableDamping = false; // No momentum/inertia
+    controls.rotateSpeed = 1.5; // Fast rotation
+    controls.zoomSpeed = 2.0; // Fast zoom
+    controls.panSpeed = 1.5; // Fast pan
 
     // Lighting - Three-point lighting setup
     setupLighting(scene);
 
-    // Grid
-    const gridHelper = new THREE.GridHelper(200, 20, 0x0f3460, 0x0a1628);
+    // Grid - high contrast lines
+    const gridHelper = new THREE.GridHelper(200, 20, 0x444444, 0x333333);
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
 
