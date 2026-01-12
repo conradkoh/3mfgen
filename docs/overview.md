@@ -34,7 +34,8 @@ The tool leverages **Manifold 3D** for solid geometry operations and **Three.js*
 | Design Primitives | ✅ Done | 14 primitives (5 basic + 9 design shapes) |
 | Model Generation | ✅ Done | Generate geometry from JSON specs using Manifold 3D |
 | Browser Preview | ✅ Done | Three.js-based 3D preview with orbit controls |
-| Cross-Section View | ✅ Done | MRI-like axis slicing for internal inspection |
+| Cross-Section View | ✅ Done | MRI-like axis slicing for internal inspection (React-based) |
+| Edge Rendering | ✅ Done | Visible edge lines for better shape perception |
 | 3MF Export | ✅ Done | Primary export format for modern 3D printing |
 | STL Export | ✅ Done | Legacy export format for compatibility |
 | Project Management | ✅ Done | Create, list, and manage model projects |
